@@ -39,6 +39,7 @@ setup(
         'python-binance',
         'requests',
         'websocket-client',
+        "security==1.3.1",
     ],
     classifiers=[
         # Possible: "3 - Alpha", "4 - Beta" or "5 - Production/Stable"
