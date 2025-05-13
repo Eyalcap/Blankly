@@ -164,9 +164,9 @@ def add_path_arg(arg_parser, required=True):
 
 def create_and_write_file(filename: str, default_contents: str = None):
     try:
-        file = open("./" + filename, 'x+')
-        if default_contents is not None:
-            file.write(default_contents)
+        with open("./" + filename, 'x+') as file:
+            if default_contents is not None:
+                file.write(default_contents)
     except FileExistsError:
         print("Already exists - skipping...")
 
