@@ -17,6 +17,7 @@
 """
 
 import requests
+from security import safe_requests
 
 blankly_frontend_api_url = "http://localhost:8081"
 
@@ -65,7 +66,7 @@ class API:
 
         try:
             if type_ == "get":
-                out = requests.get(**kwargs)
+                out = safe_requests.get(**kwargs)
             elif type_ == "post":
                 out = requests.post(**kwargs)
             elif type_ == "delete":

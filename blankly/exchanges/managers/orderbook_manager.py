@@ -19,14 +19,13 @@ import traceback
 import warnings
 from typing import List
 
-import requests
-
 import blankly.exchanges.auth.auth_constructor
 import blankly.utils.utils
 from blankly.exchanges.interfaces.alpaca.alpaca_websocket import Tickers as Alpaca_Websocket
 from blankly.exchanges.interfaces.binance.binance_websocket import Tickers as Binance_Orderbook
 from blankly.exchanges.interfaces.coinbase_pro.coinbase_pro_websocket import Tickers as Coinbase_Pro_Orderbook
 from blankly.exchanges.managers.websocket_manager import WebsocketManager
+from security import safe_requests
 
 
 def sort_list_tuples(list_with_tuples: list) -> List[tuple]:
@@ -39,7 +38,7 @@ def binance_snapshot(symbol, limit):
         "symbol": symbol,
         "limit": limit
     }
-    response = requests.get("https://api.binance.com/api/v3/depth", params=params).json()
+    response = safe_requests.get("https://api.binance.com/api/v3/depth", params=params).json()
     try:
         buys_response = response['bids']
     except KeyError:

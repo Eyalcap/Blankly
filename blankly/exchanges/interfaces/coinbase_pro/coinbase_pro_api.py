@@ -25,6 +25,7 @@ from requests.auth import AuthBase
 # Create custom authentication for Exchange
 from blankly.exchanges.auth.abc_auth import ABCAuth
 from blankly.utils.utils import info_print
+from security import safe_requests
 
 
 class CoinbaseExchangeAuth(AuthBase):
@@ -88,7 +89,7 @@ class API:
                     }
                 ]
         """
-        return requests.get(self.__api_url + 'products', auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + 'products', auth=self.__auth).json()
 
     def get_product_order_book(self, product_id, level=1):
         """Get a list of open orders for a product.
@@ -129,7 +130,7 @@ class API:
             info_print("Abuse of polling at level 3 can result in a block. Consider using the websocket.")
 
         params = {'level': level}
-        return requests.get(self.__api_url + "products/{}/book".format(product_id), params=params).json()
+        return safe_requests.get(self.__api_url + "products/{}/book".format(product_id), params=params).json()
 
     """ PAGINATED """ """ Full interface support """
 
@@ -211,7 +212,7 @@ class API:
 
         params['granularity'] = granularity
 
-        return requests.get(self.__api_url + 'products/{}/candles'.format(product_id), params=params).json()
+        return safe_requests.get(self.__api_url + 'products/{}/candles'.format(product_id), params=params).json()
 
     def get_product_24hr_stats(self, product_id):
         """Get 24 hr stats for the product.
@@ -230,7 +231,7 @@ class API:
                     }
 
         """
-        return requests.get(self.__api_url + 'products/{}/stats'.format(product_id), auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + 'products/{}/stats'.format(product_id), auth=self.__auth).json()
 
     """ Full interface support """
 
@@ -250,7 +251,7 @@ class API:
                 }]
 
         """
-        return requests.get(self.__api_url + 'currencies', auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + 'currencies', auth=self.__auth).json()
 
     def get_time(self):
         """Get the API server time.
@@ -264,7 +265,7 @@ class API:
                     }
 
         """
-        return requests.get(self.__api_url + 'time', auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + 'time', auth=self.__auth).json()
 
     """
     Private API Calls
@@ -296,7 +297,7 @@ class API:
 
         * Additional info included in response for margin accounts.
         """
-        return requests.get(self.__api_url + 'accounts', auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + 'accounts', auth=self.__auth).json()
 
     """ Full interface support """
 
@@ -318,7 +319,7 @@ class API:
                     "currency": "USD"
                 }
         """
-        return requests.get(self.__api_url + 'accounts/' + account_id, auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + 'accounts/' + account_id, auth=self.__auth).json()
 
     """ PAGINATED """
 
@@ -760,7 +761,7 @@ class API:
                 }
 
         """
-        return requests.get(self.__api_url + "orders/" + order_id, auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + "orders/" + order_id, auth=self.__auth).json()
 
     """ PAGINATED """
 
@@ -834,7 +835,7 @@ class API:
                 'usd_volume': '37.69'
             }
         """
-        return requests.get(self.__api_url + "fees", auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + "fees", auth=self.__auth).json()
 
     def _send_paginated_message(self, endpoint, params=None):
         """ Send API message that results in a paginated response.
@@ -862,7 +863,7 @@ class API:
         if params is None:
             params = dict()
         while True:
-            r = requests.get(self.__api_url + endpoint, params=params, auth=self.__auth, timeout=30)
+            r = safe_requests.get(self.__api_url + endpoint, params=params, auth=self.__auth, timeout=30)
             # r = self.session.get(url, params=params, auth=self.auth, timeout=30)
             results = r.json()
             for result in results:
@@ -940,7 +941,7 @@ class API:
             dict: Report details, including file url once it is created.
 
         """
-        return requests.get(self.__api_url + "reports/" + report_id, auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + "reports/" + report_id, auth=self.__auth).json()
 
     def get_trailing_volume(self):
         """  Get your 30-day trailing volume for all products.
@@ -962,7 +963,7 @@ class API:
                 ]
 
         """
-        return requests.get(self.__api_url + "users/self/trailing-volume", auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + "users/self/trailing-volume", auth=self.__auth).json()
 
     def get_coinbase_accounts(self):
         """ Get a list of your coinbase accounts.
@@ -971,7 +972,7 @@ class API:
             list: Coinbase account details.
 
         """
-        return requests.get(self.__api_url + 'coinbase-accounts', auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + 'coinbase-accounts', auth=self.__auth).json()
 
     def get_product_ticker(self, product_id):
         """ Get recent market data for a product
@@ -988,7 +989,7 @@ class API:
                 "time": "2015-11-14T20:46:03.511254Z"
             }
         """
-        return requests.get(self.__api_url + 'products/' + product_id + '/ticker', auth=self.__auth).json()
+        return safe_requests.get(self.__api_url + 'products/' + product_id + '/ticker', auth=self.__auth).json()
 
 # # Create custom authentication for Exchange
 # class CoinbaseExchangeAuth(AuthBase):
