@@ -39,7 +39,7 @@ def binance_snapshot(symbol, limit):
         "symbol": symbol,
         "limit": limit
     }
-    response = requests.get("https://api.binance.com/api/v3/depth", params=params).json()
+    response = requests.get("https://api.binance.com/api/v3/depth", params=params, timeout=60).json()
     try:
         buys_response = response['bids']
     except KeyError:

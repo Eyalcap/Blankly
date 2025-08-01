@@ -65,11 +65,11 @@ class API:
 
         try:
             if type_ == "get":
-                out = requests.get(**kwargs)
+                out = requests.get(**kwargs, timeout=60)
             elif type_ == "post":
-                out = requests.post(**kwargs)
+                out = requests.post(**kwargs, timeout=60)
             elif type_ == "delete":
-                out = requests.delete(**kwargs)
+                out = requests.delete(**kwargs, timeout=60)
             else:
                 raise LookupError("Request type is not implemented or does not exist.")
         except requests.exceptions.ConnectionError:
