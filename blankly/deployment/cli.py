@@ -276,13 +276,13 @@ def login(remove_cache: bool = False):
             if 'token' in args and args['token'] is not None:
                 # Perform a GET request to pull down a successful response
                 file = requests.get('https://firebasestorage.googleapis.com/v0/b/blankly-6ada5.appspot.com/o/'
-                                    'login_success.html?alt=media&token=41d734e2-0a88-44c4-b1dd-7e081fd019e7')
+                                    'login_success.html?alt=media&token=41d734e2-0a88-44c4-b1dd-7e081fd019e7', timeout=60)
                 set_token(args['token'][0])
 
                 info_print("Login success - You can close your browser.")
             else:
                 file = requests.get('https://firebasestorage.googleapis.com/v0/b/blankly-6ada5.appspot.com/o/'
-                                    'login_failure.html?alt=media&token=b2d9f6dc-aa54-4da2-aa6f-1f75a4025634')
+                                    'login_failure.html?alt=media&token=b2d9f6dc-aa54-4da2-aa6f-1f75a4025634', timeout=60)
                 info_print("Failed to login - please try again.")
 
             # Write that back to the user
@@ -431,22 +431,22 @@ def main():
         # Directly download keys.json
         print("Downloading keys template...")
         keys_example = requests.get('https://raw.githubusercontent.com/Blankly-Finance/'
-                                    'Blankly/main/examples/keys_example.json')
+                                    'Blankly/main/examples/keys_example.json', timeout=60)
         create_and_write_file('keys.json', keys_example.text)
 
         # Directly download settings.json
         print("Downloading settings defaults...")
-        settings = requests.get('https://raw.githubusercontent.com/Blankly-Finance/Blankly/main/examples/settings.json')
+        settings = requests.get('https://raw.githubusercontent.com/Blankly-Finance/Blankly/main/examples/settings.json', timeout=60)
         create_and_write_file('settings.json', settings.text)
 
         # Directly download backtest.json
         print("Downloading backtest defaults...")
-        backtest = requests.get('https://raw.githubusercontent.com/Blankly-Finance/Blankly/main/examples/backtest.json')
+        backtest = requests.get('https://raw.githubusercontent.com/Blankly-Finance/Blankly/main/examples/backtest.json', timeout=60)
         create_and_write_file('backtest.json', backtest.text)
 
         # Directly download an rsi bot
         print("Downloading RSI bot example...")
-        bot = requests.get('https://raw.githubusercontent.com/Blankly-Finance/Blankly/main/examples/rsi.py')
+        bot = requests.get('https://raw.githubusercontent.com/Blankly-Finance/Blankly/main/examples/rsi.py', timeout=60)
         create_and_write_file('bot.py', bot.text)
 
         print("Writing deployment defaults...")
